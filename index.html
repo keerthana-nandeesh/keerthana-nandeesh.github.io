@@ -1,0 +1,719 @@
+<title>Keerthana N Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a role-aware portfolio. One switch (software / full-stack / data / AI-ML / UI-UX)
+   re-cuts the projects, skills and resume for whoever is reading. Highlighter-pen yellow is the
+   one flourish, a nod to sketching; everything else is cool paper and navy ink. */
+:root {
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --surface-2: #e8eefa;
+  --ink: #111c3a;
+  --muted: #56627f;
+  --line: #d3dbed;
+  --accent: #2a52e0;
+  --accent-ink: #ffffff;
+  --hl: rgba(255, 216, 77, 0.8);
+  --nav: #f3f6fc;
+  --shadow: 0 1px 2px rgba(17, 28, 58, 0.06), 0 8px 24px rgba(17, 28, 58, 0.06);
+  --f-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1226; --surface: #121b36; --surface-2: #18234a; --ink: #e7ecff; --muted: #9aa6c8;
+    --line: #26335e; --accent: #86a2ff; --accent-ink: #0b1226; --hl: rgba(255, 216, 77, 0.3);
+    --nav: #0b1226; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1226; --surface: #121b36; --surface-2: #18234a; --ink: #e7ecff; --muted: #9aa6c8;
+  --line: #26335e; --accent: #86a2ff; --accent-ink: #0b1226; --hl: rgba(255, 216, 77, 0.3);
+  --nav: #0b1226; --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--nav); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono { font-family: var(--f-mono); }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hl { background: linear-gradient(transparent 58%, var(--hl) 58% 92%, transparent 92%); padding: 0 2px; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--nav); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
+.brand i { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: var(--bg); font-size: 14px; }
+.nav ul { display: flex; gap: 4px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav li a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav li a:hover { color: var(--ink); background: var(--surface-2); }
+.nav li a[aria-current="true"] { color: var(--ink); background: var(--surface-2); }
+.theme { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.theme:hover { background: var(--surface-2); }
+.theme svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { .nav ul { display: none; } .theme { margin-left: auto; } }
+
+/* hero */
+.hero { position: relative; padding-block: 56px 48px; isolation: isolate; }
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); z-index: -1; pointer-events: none; }
+.hero::before { background-image: radial-gradient(var(--line) 1.1px, transparent 1.3px); background-size: 22px 22px; }
+.hero::after { background-image: radial-gradient(var(--accent) 1.5px, transparent 1.7px); background-size: 22px 22px; mask-image: radial-gradient(220px circle at var(--mx, 78%) var(--my, 24%), #000, transparent 70%); -webkit-mask-image: radial-gradient(220px circle at var(--mx, 78%) var(--my, 24%), #000, transparent 70%); opacity: 0.7; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); font-weight: 800; letter-spacing: -0.045em; margin: 14px 0 20px; }
+.lede { font-size: clamp(1.1rem, 2.2vw, 1.35rem); max-width: 34ch; color: var(--ink); }
+.lede .rot { display: inline-block; font-weight: 600; min-width: 1ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; color: var(--muted); font-size: 14px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.pick { margin-top: 32px; }
+.pick-label { margin-bottom: 10px; display: block; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; }
+.role { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; transition: background .15s, border-color .15s, color .15s; }
+.role:hover { border-color: var(--accent); }
+.role[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); }
+.panel h2 { font-size: 1.6rem; margin: 6px 0 10px; }
+.panel p { color: var(--muted); font-size: 15px; }
+.panel .chips { margin: 16px 0 20px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* sections */
+section { padding-block: 56px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; }
+.sec-head p { color: var(--muted); max-width: 46ch; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--ink); font-family: var(--f-mono); font-size: 12px; }
+
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 40px; margin-bottom: 18px; color: var(--muted); font-size: 14px; }
+.link-btn { border: 0; background: none; padding: 4px 6px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; gap: 12px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; transition: transform .18s, border-color .18s, box-shadow .18s; }
+button.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow); }
+.card h3 { font-size: 1.4rem; }
+.card p { color: var(--muted); font-size: 15px; }
+.card .more { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--accent); font-size: 14px; }
+.empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
+
+/* creative layer */
+.doodle { position: absolute; pointer-events: none; color: var(--accent); opacity: 0.75; animation: floaty 7s ease-in-out infinite; }
+.doodle.d1 { top: 34px; left: 47%; width: 34px; }
+.doodle.d2 { bottom: 36px; left: 41%; width: 70px; animation-delay: -2s; color: var(--ink); opacity: 0.35; }
+.doodle.d3 { top: 70px; right: 5%; width: 26px; animation-delay: -4s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(8deg); } }
+@media (max-width: 900px) { .doodle { display: none; } }
+.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.sticker { padding: 7px 13px; border-radius: 999px; border: 1.5px dashed var(--ink); background: var(--surface); font-family: var(--f-mono); font-size: 12px; font-weight: 500; transform: rotate(var(--r, -2deg)); transition: transform .2s; }
+.sticker:nth-child(2) { --r: 2.5deg; }
+.sticker:nth-child(3) { --r: -1deg; }
+.sticker:nth-child(4) { --r: 2deg; }
+.sticker:hover { transform: rotate(0deg) scale(1.07); }
+.sticker.hot { background: var(--hl); border-style: solid; }
+.marquee { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); padding: 14px 0; }
+.marquee .track { display: flex; width: max-content; animation: slide 42s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.marquee span { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; white-space: nowrap; margin-right: 34px; }
+.marquee span i { font-style: normal; color: var(--accent); margin-left: 34px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.numbers div { background: var(--surface); padding: 24px; }
+.numbers b { display: block; font-family: var(--f-display); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+.numbers span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.card { position: relative; overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; background: radial-gradient(260px circle at var(--cx, 50%) var(--cy, 0%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.card:hover::before { opacity: 1; }
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js .rv.in { opacity: 1; transform: none; }
+.beyond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; }
+.craft { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px; transition: transform .25s; }
+.craft:nth-child(1) { transform: rotate(-1.5deg); }
+.craft:nth-child(2) { transform: rotate(1deg); }
+.craft:nth-child(3) { transform: rotate(-0.8deg); }
+.craft:hover { transform: rotate(0deg) translateY(-4px); }
+.craft h3 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; }
+.craft svg { display: block; width: 120px; height: 14px; margin: 6px 0 12px; color: var(--accent); }
+.craft p { color: var(--muted); font-size: 15px; }
+
+/* more projects */
+.more-work { margin-top: 36px; }
+.more-work h3 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.more-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.more-list li { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 4px 20px; padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.more-list b { font-weight: 600; }
+.more-list span { color: var(--muted); }
+@media (max-width: 640px) { .more-list li { grid-template-columns: minmax(0, 1fr); } }
+
+/* skills */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; transition: opacity .2s; min-width: 0; }
+.skill-group.dim { opacity: 0.5; }
+.skill-group h3 { font-size: 1.05rem; margin-bottom: 12px; }
+.skill { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-family: var(--f-mono); font-size: 12.5px; }
+.skill:hover { border-color: var(--accent); }
+.skill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.skill-note { margin-top: 16px; min-height: 24px; color: var(--muted); font-size: 14px; }
+
+/* research */
+.pubs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 18px; }
+.badge { align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--hl); color: var(--ink); }
+.badge.plain { background: var(--surface-2); }
+.cite { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* path */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.two h3 { font-size: 1.3rem; margin-bottom: 16px; }
+.tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); display: grid; gap: 22px; }
+.tl li { padding-left: 22px; position: relative; }
+.tl li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+.tl .when { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.tl b { display: block; font-size: 16px; }
+.tl span.sub { color: var(--muted); font-size: 14px; }
+.certs { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.certs li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.certs b { display: block; font-size: 15px; }
+.certs span { color: var(--muted); font-size: 13.5px; }
+
+/* contact */
+.contact { background: var(--ink); color: var(--bg); border-radius: 22px; padding: clamp(24px, 5vw, 48px); }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; max-width: 16ch; }
+.contact p { margin-top: 14px; max-width: 44ch; opacity: 0.85; }
+.mail-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.mail { font-family: var(--f-mono); font-size: clamp(14px, 3.6vw, 18px); padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,0.1); user-select: all; overflow-wrap: anywhere; }
+.contact .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+.contact .btn.ghost { background: transparent; color: var(--bg); border-color: rgba(255,255,255,0.45); }
+.contact .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* dialog */
+dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,0.35); }
+dialog::backdrop { background: rgba(8, 14, 32, 0.6); }
+.dlg-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: 24px 24px 0; }
+.dlg-head h3 { font-size: 1.8rem; margin-top: 6px; }
+.x { width: 40px; height: 40px; flex: none; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 20px; line-height: 1; }
+.dlg-body { padding: 18px 24px 26px; display: grid; gap: 22px; }
+.dlg-body h4 { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 500; }
+.dlg-body ul.bul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--f-display); font-size: 1.35rem; }
+.stat span { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.seg button { border: 0; background: var(--bg); padding: 7px 14px; font-size: 13px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 12px; font-size: 14px; }
+.bar .track { height: 14px; background: var(--surface-2); border-radius: 7px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--muted); border-radius: 7px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.bar.best .fill { background: var(--accent); }
+.bar .v { font-family: var(--f-mono); text-align: right; }
+.cap { color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; max-width: calc(100vw - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Keerthana N, top of page"><i>KN</i><span>Keerthana N</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#path">Path</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" id="theme" aria-label="Switch between light and dark theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <svg class="doodle d1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+    <svg class="doodle d2" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 6c3-6 5 6 8 0s5 6 8 0 5 6 8 0"/></svg>
+    <svg class="doodle d3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Computer Science Engineering · Class of 2027</p>
+        <h1>Keerthana N</h1>
+        <p class="lede">
+          I turn data and ideas into <span class="hl">working software</span>. Right now I build
+          <span class="rot" id="rot" aria-hidden="true">full-stack web apps</span><span class="sr">full-stack web apps, machine learning tools, dashboards and AR experiences.</span>
+        </p>
+        <div class="stickers" aria-label="Highlights">
+          <span class="sticker">AWS certification</span>
+          <span class="sticker">Figma certified</span>
+          <span class="sticker hot">Open to internships</span>
+        </div>
+        <div class="facts">
+          <span><b>8.6</b> CGPA</span>
+          <span><b>Malnad College of Engineering</b>, Hassan</span>
+          <span><b>6</b> certifications</span>
+          <span><b>5,978</b> villages of soil data analysed</span>
+        </div>
+        <div class="pick">
+          <span class="eyebrow pick-label" id="pick-label">See my work as a</span>
+          <div class="roles" id="roles" role="group" aria-labelledby="pick-label"></div>
+        </div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Python<i>✦</i></span><span>React<i>✦</i></span><span>Machine Learning<i>✦</i></span><span>Power BI<i>✦</i></span><span>SQL<i>✦</i></span><span>Node.js<i>✦</i></span><span>Flask<i>✦</i></span><span>Unity AR<i>✦</i></span><span>Data Analysis<i>✦</i></span><span>PostgreSQL<i>✦</i></span><span>MongoDB<i>✦</i></span><span>Figma<i>✦</i></span><span>REST APIs<i>✦</i></span><span>AWS<i>✦</i></span><span>Python<i>✦</i></span><span>React<i>✦</i></span><span>Machine Learning<i>✦</i></span><span>Power BI<i>✦</i></span><span>SQL<i>✦</i></span><span>Node.js<i>✦</i></span><span>Flask<i>✦</i></span><span>Unity AR<i>✦</i></span><span>Data Analysis<i>✦</i></span><span>PostgreSQL<i>✦</i></span><span>MongoDB<i>✦</i></span><span>Figma<i>✦</i></span><span>REST APIs<i>✦</i></span><span>AWS<i>✦</i></span></div></div>
+
+  <div class="wrap" style="padding-top:44px">
+    <div class="numbers">
+      <div><b data-to="8.6" data-dec="1">8.6</b><span>CGPA, B.E. Computer Science</span></div>
+      <div><b data-to="5978">5,978</b><span>villages of soil data analysed</span></div>
+      <div><b data-to="0.87" data-dec="2">0.87</b><span>best F1-score, Random Forest</span></div>
+      <div><b data-to="6">6</b><span>certifications</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" style="display:block;margin-bottom:6px">01 / Work</span><h2>Selected work</h2></div>
+        <p>Four projects from coursework and research. Open one for the details, or switch the role above to see the ones that fit.</p>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="grid" id="projects"></div>
+      <div class="more-work">
+        <h3>More projects</h3>
+        <ul class="more-list">
+          <li><b>Tourism Data Analysis</b><span>Data analysis project on tourism data.</span></li>
+          <li><b>IPL Analysis</b><span>Data analysis project on Indian Premier League cricket data.</span></li>
+          <li><b>Bundesliga Match Intelligence</b><span>Football analytics capstone built around the OpenLigaDB API and a PostgreSQL database.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" style="display:block;margin-bottom:6px">02 / Skills</span><h2>Skills</h2></div>
+        <p>Tap a skill to see which projects use it. The role switch at the top fades the groups that matter less for that role.</p>
+      </div>
+      <div class="skill-grid" id="skillgrid"></div>
+      <p class="skill-note" id="skillnote" role="status"></p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" style="display:block;margin-bottom:6px">03 / Research</span><h2>Research</h2></div>
+        <p>Two papers on combining Augmented Reality with machine learning for furniture placement, written with classmates and faculty.</p>
+      </div>
+      <div class="pubs">
+        <article class="card">
+          <span class="badge">Published · IJRAR 2026</span>
+          <h3>Smart Furniture Placement Using Machine Learning and Augmented Reality: A Survey</h3>
+          <p class="cite" id="cite">Manya T M, Shobha Chandra K, N Keerthana, Poorvi S Gowda, Preetham Gowda M R. International Journal of Research and Analytical Reviews (IJRAR), Vol. 13, No. 2, 2026. Paper ID: IJRAR26B2771.</p>
+          <div class="btns"><button class="btn" id="copycite">Copy citation</button></div>
+        </article>
+        <article class="card">
+          <span class="badge plain">Research paper</span>
+          <h3>Smart Furniture Placement Using Machine Learning and Augmented Reality</h3>
+          <p>Presents the implemented Android system: AR plane detection and raycasting for placing 3D furniture, with an ML layer that ranks furniture for a room.</p>
+          <p class="cite">Manya T M, Shobha Chandra K, Kavyasri M N, N Keerthana, Poorvi S Gowda. Malnad College of Engineering, Hassan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap two">
+      <div>
+        <h3>Education</h3>
+        <ol class="tl">
+          <li><span class="when">2023 – 2027</span><b>B.E. Computer Science &amp; Engineering</b><span class="sub">Malnad College of Engineering, Hassan · CGPA 8.6</span></li>
+          <li><span class="when">2021 – 2023</span><b>Pre-University Course</b><span class="sub">Masters PU College · 94.16%</span></li>
+          <li><span class="when">2021</span><b>Class X (ICSE)</b><span class="sub">Podar International School · 90%</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li><b>AWS Certification</b><span>Cloud fundamentals</span></li>
+          <li><b>Figma UI/UX Design Certificate</b><span>Interface and experience design</span></li>
+          <li><b>NPTEL</b><span>Business Intelligence &amp; Analytics · Discrete Mathematics · Developing Soft Skills and Personality</span></li>
+          <li><b>Grevix AfterCode Hackathon</b><span>Certificate of participation</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" style="display:block;margin-bottom:6px">04 / Off the keyboard</span><h2>When the laptop is closed</h2></div>
+        <p>Design sense does not come only from screens.</p>
+      </div>
+      <div class="beyond-grid">
+        <div class="craft"><h3>Painting</h3><svg viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 8 28 0s18 8 28 0 18 8 28 0 18 8 30 0"/></svg><p>Colour, mood and a lot of patience.</p></div>
+        <div class="craft"><h3>Sketching</h3><svg viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 8 28 0s18 8 28 0 18 8 28 0 18 8 30 0"/></svg><p>Ideas start on paper before they become wireframes.</p></div>
+        <div class="craft"><h3>Dancing</h3><svg viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c10-8 18 8 28 0s18 8 28 0 18 8 28 0 18 8 30 0"/></svg><p>Rhythm, practice and showing up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <p class="eyebrow" style="color:inherit;opacity:.7">Open to internships</p>
+        <h2>Let's build something together.</h2>
+        <p>Software, data and AI/ML internships. The fastest way to reach me is email.</p>
+        <div class="mail-row">
+          <span class="mail" id="mail">keerthananandeesh14@gmail.com</span>
+          <a class="btn" href="mailto:keerthananandeesh14@gmail.com">Email me</a>
+          <button class="btn" id="copymail">Copy email</button>
+        </div>
+        <div class="links">
+          <a class="btn ghost" href="https://www.linkedin.com/in/nkeerthanac" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/keerthana-nandeesh" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="resumes/general.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <a class="btn ghost" href="cv/N_Keerthana_CV.pdf" target="_blank" rel="noopener">Full CV (PDF)</a>
+        </div>
+      </div>
+      <footer><span>Keerthana N · Hassan, Karnataka</span><span>Painting, sketching and dancing when the laptop is closed.</span></footer>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div><p class="eyebrow" id="dlg-kind"></p><h3 id="dlg-title"></h3></div>
+    <button class="x" id="dlg-x" aria-label="Close details">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var ROLES = {
+    all:      { label: 'Everything', title: 'The full picture', blurb: 'A student who builds across the stack: web apps, machine learning, dashboards and AR. Pick a role above to see the slice that fits.', skills: ['Python', 'React', 'SQL', 'Power BI', 'Unity'], resumes: [{ t: 'General resume', f: 'resumes/general.pdf' }, { t: 'Full CV (2 pages)', f: 'cv/N_Keerthana_CV.pdf' }] },
+    software: { label: 'Software Developer', title: 'Software Developer', blurb: 'Solid Python, Java and JavaScript fundamentals, applied in full-stack projects with React, Node.js and Flask.', skills: ['Python', 'Java', 'JavaScript', 'React', 'Flask', 'Git'], resumes: [{ t: 'Software Developer resume', f: 'resumes/software-developer.pdf' }] },
+    fullstack:{ label: 'Full Stack', title: 'Full Stack Developer', blurb: 'End-to-end builds: React and Node.js frontends talking to Python and Flask services over REST APIs.', skills: ['React', 'Node.js', 'Flask', 'REST APIs', 'JavaScript', 'MongoDB'], resumes: [{ t: 'Full Stack resume', f: 'resumes/full-stack.pdf' }] },
+    data:     { label: 'Data', title: 'Data Analyst / Data Engineer', blurb: 'Cleaning messy datasets, transforming them and pulling in live data over REST, then showing the result in dashboards.', skills: ['SQL', 'Python', 'Power BI', 'Excel', 'Data Cleaning', 'REST APIs'], resumes: [{ t: 'Data Analyst resume', f: 'resumes/data-analyst.pdf' }, { t: 'Data Engineer resume', f: 'resumes/data-engineer.pdf' }] },
+    aiml:     { label: 'AI / ML', title: 'AI / ML', blurb: 'Training and comparing models, preparing structured data for them, and wiring predictions into real apps.', skills: ['Python', 'scikit-learn', 'Model Evaluation', 'Data Cleaning', 'Unity'], resumes: [{ t: 'AI / ML resume', f: 'resumes/data-science-ai-ml.pdf' }] },
+    uiux:     { label: 'UI / UX', title: 'Front-End and UI/UX', blurb: 'Figma-certified, with hands-on React, HTML, CSS and JavaScript interfaces and an eye for clean, usable layouts.', skills: ['Figma', 'React', 'HTML', 'CSS', 'JavaScript', 'Responsive Design'], resumes: [{ t: 'Front-End / UI-UX resume', f: 'resumes/front-end-ui-ux.pdf' }] }
+  };
+
+  var PROJECTS = [
+    { id: 'cultivo', name: 'CultivoSphere', kind: 'Mini project · Team of 4 · 2025–26',
+      roles: ['software', 'fullstack', 'data', 'uiux'],
+      tags: ['Python', 'Flask', 'REST APIs', 'HTML', 'CSS', 'JavaScript', 'Data Analysis'],
+      summary: 'A web advisory platform that turns government soil data into fertilizer, crop and profit guidance for farmers in Karnataka.',
+      problem: 'Many farmers plan crops and fertilizer on general rules of thumb. Without village-specific soil information, that leads to wrong fertilizer use, poor crop choices and lost income.',
+      built: [
+        'Processed Soil Health Card data from the Government of India for 5,978 villages: nitrogen, phosphorus, potassium, pH, sulphur and micronutrients.',
+        'Designed the Weighted Deficiency Score (WDS) algorithm, which converts a village\'s soil nutrient distribution into fertilizer recommendation scores, with TNAU dosage guidelines built in.',
+        'Pulled live APMC market prices from the data.gov.in API over REST to estimate crop profit.',
+        'Built Python Flask services on CSV datasets, with an HTML, CSS and JavaScript frontend covering soil analysis, crop suitability and micronutrient alerts.'
+      ],
+      stats: [['5,978', 'villages across Karnataka'], ['Live', 'APMC prices via REST API'], ['Flask', 'Python backend']] },
+    { id: 'furniture', name: 'Smart Furniture Placement', kind: 'Research project · Team · 2025–26',
+      roles: ['aiml', 'software'],
+      tags: ['Unity', 'AR Foundation', 'ARCore', 'Model Evaluation'],
+      summary: 'An Android app that recommends furniture for a room with machine learning, then lets you place it in the real room through the camera.',
+      problem: 'Catalogue photos and sketches do not show how a piece of furniture will fit in your actual room, and AR apps alone leave the choice of what to place up to you.',
+      built: [
+        'Built the AR side in Unity with AR Foundation and ARCore: camera tracking, horizontal plane detection, screen-space raycasting and 3D furniture placement, validated on a physical Android device.',
+        'Added a recommendation layer that ranks furniture using room dimensions, furniture attributes and user preferences.',
+        'Prepared a structured dataset of about 500 furniture records (encoded categories, scaled numbers, 80:20 train-test split) and compared Decision Tree, KNN and Random Forest.',
+        'Wrote up the work as two research papers (see Research below).'
+      ],
+      stats: [['0.87', 'best F1-score (Random Forest)'], ['~500', 'furniture records'], ['0.5–1.0 s', 'floor detected to object placed']],
+      chart: true },
+    { id: 'todo', name: 'AI/ML Intelligent To-Do List', kind: 'Personal project',
+      roles: ['fullstack', 'aiml', 'software', 'uiux'],
+      tags: ['React', 'Node.js', 'Python', 'scikit-learn'],
+      summary: 'A task manager that uses machine learning to prioritise what you should work on first.',
+      problem: 'A plain to-do list treats every task the same. Deciding what to do first is the hard part.',
+      built: [
+        'Built an intelligent task management application using AI/ML concepts for smart prioritisation and organisation of tasks.',
+        'Wrote the Python and scikit-learn backend that predicts task priority.',
+        'Built the React and Node.js frontend that connects to the prediction backend.'
+      ],
+      stats: [['React + Node.js', 'frontend'], ['scikit-learn', 'priority prediction'], ['Complete', 'built end to end']] },
+    { id: 'zomato', name: 'Zomato Café Data Analysis', kind: 'Data project',
+      roles: ['data'],
+      tags: ['Power BI', 'Data Cleaning', 'Data Visualization', 'Data Analysis'],
+      summary: 'An interactive Power BI dashboard on Bangalore café data: ratings, cuisines, pricing and customer preferences.',
+      problem: 'Raw restaurant listings hold a lot of signal about what people like, but only once the data is cleaned and made explorable.',
+      built: [
+        'Developed an interactive Power BI dashboard to analyze café ratings, cuisine trends, pricing patterns and customer preferences, using cleaned Zomato Bangalore dataset insights.'
+      ],
+      stats: [['Power BI', 'interactive dashboard'], ['Bangalore', 'café dataset']] }
+  ];
+
+  var SKILLS = [
+    { g: 'Languages', roles: ['software', 'fullstack', 'data', 'aiml'], items: ['Python', 'Java', 'JavaScript', 'C', 'HTML', 'CSS'] },
+    { g: 'Front-end and design', roles: ['uiux', 'fullstack', 'software'], items: ['React', 'Figma', 'Responsive Design'] },
+    { g: 'Back-end and APIs', roles: ['fullstack', 'software', 'data'], items: ['Node.js', 'Flask', 'REST APIs'] },
+    { g: 'Databases', roles: ['fullstack', 'software', 'data'], items: ['SQL', 'MySQL', 'PostgreSQL', 'MongoDB'] },
+    { g: 'Machine learning and data', roles: ['data', 'aiml'], items: ['scikit-learn', 'Model Evaluation', 'Power BI', 'Microsoft Excel', 'Data Analysis', 'Data Cleaning', 'Data Visualization'] },
+    { g: 'AR and graphics', roles: ['aiml'], items: ['Unity', 'AR Foundation', 'ARCore', 'OpenGL'] },
+    { g: 'Cloud and tools', roles: ['data', 'software', 'fullstack'], items: ['AWS', 'Git', 'GitHub', 'GitHub Pages'] }
+  ];
+  var SKILL_NOTES = {
+    Figma: 'Figma comes from my UI/UX Design certificate. See Certifications below.',
+    AWS: 'AWS comes from my AWS certification. See Certifications below.',
+    MySQL: 'I have learned MySQL and use it alongside SQL for querying and analysing data.',
+    MongoDB: 'I have learned MongoDB for document-style data in web applications.',
+    PostgreSQL: 'I have recently worked with PostgreSQL in a data analytics project.',
+    'Microsoft Excel': 'Excel is part of my everyday data cleaning and analysis toolkit.',
+    'Data Analysis': 'I use data analysis across my Power BI dashboard and the soil nutrient project.'
+  };
+
+  var state = { role: 'all', skill: null };
+  var $ = function (s) { return document.querySelector(s); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* theme */
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('kn-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  $('#theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('kn-theme', next); } catch (e) {}
+  });
+
+  /* toast + copy */
+  var toastT;
+  function toast(msg) {
+    var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+  function copyText(text, sourceEl, okMsg) {
+    function fallback() {
+      try {
+        var r = document.createRange(); r.selectNodeContents(sourceEl);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      } catch (e) {}
+      toast('Selected. Press Ctrl+C to copy.');
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } catch (e) { fallback(); }
+  }
+  $('#copymail').addEventListener('click', function () { copyText('keerthananandeesh14@gmail.com', $('#mail'), 'Email copied'); });
+  $('#copycite').addEventListener('click', function () {
+    copyText('Manya T M, Shobha Chandra K, N Keerthana, Poorvi S Gowda, Preetham Gowda M R, "Smart Furniture Placement Using Machine Learning and Augmented Reality: A Survey," International Journal of Research and Analytical Reviews (IJRAR), vol. 13, no. 2, 2026, paper ID: IJRAR26B2771.', $('#cite'), 'Citation copied');
+  });
+
+  /* hero: rotating phrase + cursor glow */
+  var phrases = ['full-stack web apps', 'machine learning tools', 'dashboards that answer questions', 'AR experiences'];
+  var pi = 0, rot = $('#rot');
+  if (!reduce) setInterval(function () { pi = (pi + 1) % phrases.length; rot.textContent = phrases[pi]; }, 2600);
+  var hero = $('#hero');
+  if (!reduce) hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  /* role switcher + panel */
+  var rolesEl = $('#roles');
+  Object.keys(ROLES).forEach(function (k) {
+    var b = document.createElement('button');
+    b.className = 'role'; b.type = 'button'; b.textContent = ROLES[k].label; b.dataset.role = k;
+    b.setAttribute('aria-pressed', k === state.role ? 'true' : 'false');
+    b.addEventListener('click', function () { state.role = k; state.skill = null; render(); });
+    rolesEl.appendChild(b);
+  });
+
+  function renderPanel() {
+    var r = ROLES[state.role];
+    var n = PROJECTS.filter(function (p) { return state.role === 'all' || p.roles.indexOf(state.role) > -1; }).length;
+    var chips = r.skills.map(function (s) { return '<li class="chip">' + s + '</li>'; }).join('');
+    var btns = r.resumes.map(function (x, i) {
+      return '<a class="btn ' + (i === 0 ? 'primary' : '') + '" href="' + x.f + '" target="_blank" rel="noopener">' + x.t + ' ↗</a>';
+    }).join('');
+    $('#panel').innerHTML =
+      '<p class="eyebrow">' + (state.role === 'all' ? 'Overview' : 'Resume tuned for this role') + '</p>' +
+      '<h2>' + r.title + '</h2><p>' + r.blurb + '</p>' +
+      '<ul class="chips" aria-label="Key skills for this role">' + chips + '</ul>' +
+      '<div class="btns">' + btns + '<a class="btn" href="#work">' + n + (n === 1 ? ' project' : ' projects') + ' ↓</a></div>';
+  }
+
+  /* projects */
+  function renderProjects() {
+    var list = PROJECTS.filter(function (p) {
+      return (state.role === 'all' || p.roles.indexOf(state.role) > -1) && (!state.skill || p.tags.indexOf(state.skill) > -1);
+    });
+    var html = list.map(function (p) {
+      return '<button type="button" class="card" data-id="' + p.id + '" aria-haspopup="dialog">' +
+        '<span class="eyebrow">' + p.kind + '</span><h3>' + p.name + '</h3><p>' + p.summary + '</p>' +
+        '<ul class="chips">' + p.tags.slice(0, 5).map(function (t) { return '<li class="chip">' + t + '</li>'; }).join('') + '</ul>' +
+        '<span class="more">Open details →</span></button>';
+    }).join('');
+    if (!list.length) html = '<div class="empty">No project matches both filters. <button class="link-btn" type="button" data-clear="skill">Clear the skill filter</button></div>';
+    $('#projects').innerHTML = html;
+
+    var bits = [];
+    if (state.role !== 'all') bits.push('role: <b>' + ROLES[state.role].label + '</b>');
+    if (state.skill) bits.push('skill: <b>' + state.skill + '</b>');
+    $('#status').innerHTML = bits.length
+      ? 'Showing ' + list.length + ' of ' + PROJECTS.length + ' projects · ' + bits.join(' · ') + ' <button class="link-btn" type="button" data-clear="all">Show all</button>'
+      : 'Showing all ' + PROJECTS.length + ' projects';
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-clear]');
+    if (c) { if (c.dataset.clear === 'all') state.role = 'all'; state.skill = null; render(); return; }
+    var card = e.target.closest('.card[data-id]');
+    if (card) openProject(card.dataset.id);
+  });
+
+  /* skills */
+  function renderSkills() {
+    $('#skillgrid').innerHTML = SKILLS.map(function (g) {
+      var dim = state.role !== 'all' && g.roles.indexOf(state.role) === -1;
+      return '<div class="skill-group' + (dim ? ' dim' : '') + '"><h3>' + g.g + '</h3><div class="chips">' +
+        g.items.map(function (s) {
+          return '<button type="button" class="skill" data-skill="' + s + '" aria-pressed="' + (state.skill === s) + '">' + s + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }
+  $('#skillgrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-skill]'); if (!b) return;
+    var s = b.dataset.skill;
+    state.skill = state.skill === s ? null : s;
+    render();
+    var note = $('#skillnote');
+    if (!state.skill) { note.textContent = ''; return; }
+    var used = PROJECTS.filter(function (p) { return p.tags.indexOf(s) > -1; });
+    if (used.length) {
+      note.innerHTML = s + ' is used in ' + used.map(function (p) { return p.name; }).join(', ') + '. <a href="#work">See the matching projects ↑</a>';
+    } else {
+      note.textContent = SKILL_NOTES[s] || (s + ' is on my skills list, but none of the project cards is tagged with it yet.');
+    }
+  });
+
+  function render() {
+    [].forEach.call(rolesEl.children, function (b) { b.setAttribute('aria-pressed', b.dataset.role === state.role ? 'true' : 'false'); });
+    renderPanel(); renderProjects(); renderSkills();
+  }
+
+  /* project dialog */
+  var dlg = $('#dlg'), lastFocus = null;
+  var BENCH = { Precision: [['Decision Tree', 0.78], ['K-NN', 0.82], ['Random Forest', 0.89]], Recall: [['Decision Tree', 0.74], ['K-NN', 0.79], ['Random Forest', 0.86]], 'F1-score': [['Decision Tree', 0.76], ['K-NN', 0.80], ['Random Forest', 0.87]] };
+  function barsHTML(metric) {
+    return BENCH[metric].map(function (row, i, arr) {
+      var best = row[1] === Math.max.apply(null, arr.map(function (r) { return r[1]; }));
+      return '<div class="bar' + (best ? ' best' : '') + '"><span>' + row[0] + '</span><span class="track"><span class="fill" style="width:0" data-w="' + (row[1] * 100) + '"></span></span><span class="v">' + row[1].toFixed(2) + '</span></div>';
+    }).join('');
+  }
+  function growBars() {
+    var fills = dlg.querySelectorAll('.fill');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { [].forEach.call(fills, function (f) { f.style.width = f.dataset.w + '%'; }); }); });
+  }
+  function openProject(id) {
+    var p = PROJECTS.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    lastFocus = document.activeElement;
+    $('#dlg-kind').textContent = p.kind; $('#dlg-title').textContent = p.name;
+    var html = '<div><h4>The problem</h4><p>' + p.problem + '</p></div>' +
+      '<div><h4>What I built</h4><ul class="bul">' + p.built.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="stats">' + p.stats.map(function (s) { return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>';
+    if (p.chart) {
+      html += '<div><h4>Model comparison</h4><div class="seg" role="group" aria-label="Metric">' +
+        Object.keys(BENCH).map(function (m) { return '<button type="button" data-metric="' + m + '" aria-pressed="' + (m === 'F1-score') + '">' + m + '</button>'; }).join('') +
+        '</div><div class="bars" id="bars">' + barsHTML('F1-score') + '</div>' +
+        '<p class="cap">Prototype-level results on about 500 furniture records with an 80:20 split, as reported in the paper.</p></div>';
+    }
+    html += '<div><h4>Tech</h4><ul class="chips">' + p.tags.map(function (t) { return '<li class="chip">' + t + '</li>'; }).join('') + '</ul></div>';
+    $('#dlg-body').innerHTML = html;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    growBars();
+  }
+  $('#dlg-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-metric]'); if (!b) return;
+    [].forEach.call($('#dlg-body').querySelectorAll('[data-metric]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $('#bars').innerHTML = barsHTML(b.dataset.metric); growBars();
+  });
+  $('#dlg-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+
+  /* scroll spy */
+  var links = [].slice.call(document.querySelectorAll('.nav li a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['work', 'skills', 'research', 'path', 'beyond', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* motion layer */
+  document.documentElement.classList.add('js');
+  var revealEls = [].slice.call(document.querySelectorAll('.sec-head, .numbers, .pubs, .two > div, .more-work, .beyond-grid, .contact'));
+  revealEls.forEach(function (el) { el.classList.add('rv'); });
+  function countUp(el) {
+    var to = parseFloat(el.dataset.to), dec = +el.dataset.dec || 0;
+    function fmt(v) { return v.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    if (reduce) { el.textContent = fmt(to); return; }
+    var t0 = null;
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min((ts - t0) / 1200, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        [].forEach.call(en.target.querySelectorAll('[data-to]'), countUp);
+        ro.unobserve(en.target);
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { ro.observe(el); });
+  } else { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+  $('#projects').addEventListener('pointermove', function (e) {
+    var c = e.target.closest('.card'); if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--cx', (e.clientX - r.left) + 'px'); c.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+  });
+
+  render();
+})();
+</script>
